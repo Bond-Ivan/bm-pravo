@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>БМ-Право</title>
     <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Russo+One&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/accordion-js@3.3.4/dist/accordion.min.css">
     <link rel="stylesheet" href="./css/index.css">
@@ -27,7 +27,7 @@
                 Произошла ошибка, попробуйте позже.
             </p>
         </div>
-        <div class="menu" id="menu">
+        <nav class="menu" id="menu" aria-label="Основная навигация" aria-hidden="true" inert>
             <ul>
                 <li>
                     <a href="#header" id="menuCommon">Главная</a>
@@ -48,12 +48,12 @@
                     <a href="#contacts" id="menuContacts">Контакты</a>
                 </li>
             </ul>
-        </div>
+        </nav>
         <div class="sticky-widgets">
             <div class="sticky-widgets__container">
-                <button class="burger" id="burger-button"></button>
+                <button class="burger" id="burger-button" type="button" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"></button>
                 <div class="dropdown">
-                    <button class="dropbtn" id="language-button">Выберите язык</button>
+                    <button class="dropbtn" id="language-button" type="button" aria-label="Выбрать язык" aria-expanded="false">Выберите язык</button>
                     <div class="dropdown-content" id="language-dropdown">
                         <a href="#" data-value="ru">RU</a>
                         <a href="#" data-value="en">EN</a>

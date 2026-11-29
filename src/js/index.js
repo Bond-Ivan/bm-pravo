@@ -1,50 +1,40 @@
 "use strict";
 
-import * as language from './lang.js';
-import * as swiper from './swiper.js';
-import * as form from './form.js';
-import * as links from './links.js';
+import './lang.js';
+import './swiper.js';
+import './form.js';
+import './links.js';
 
-document.addEventListener('DOMContentLoaded', function () {
-    const burgerButton = document.getElementById('burger-button');
-    const menu = document.getElementById('menu');
-    const body = document.body;
+const burgerButton = document.getElementById('burger-button');
+const menu = document.getElementById('menu');
 
-    burgerButton.addEventListener('click', function () {
-        burgerButton.classList.toggle('active');
-        menu.classList.toggle('active');
+function setMenuOpen(isOpen) {
+    burgerButton.classList.toggle('active', isOpen);
+    burgerButton.setAttribute('aria-expanded', String(isOpen));
+    burgerButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    menu.classList.toggle('active', isOpen);
+    menu.setAttribute('aria-hidden', String(!isOpen));
+    menu.inert = !isOpen;
+    document.body.classList.toggle('no-scroll', isOpen);
+}
 
-        if (menu.classList.contains('active')) {
-            burgerButton.classList.add('hidden');
-            body.classList.add('no-scroll');
-        } else {
-            burgerButton.classList.remove('hidden');
-            body.classList.remove('no-scroll');
-        }
-    });
+burgerButton.addEventListener('click', () => {
+    setMenuOpen(!menu.classList.contains('active'));
+});
 
-    document.addEventListener('click', function (event) {
-        if (!menu.contains(event.target) && !burgerButton.contains(event.target)) {
-            burgerButton.classList.remove('active');
-            menu.classList.remove('active');
-            burgerButton.classList.remove('hidden');
-            body.classList.remove('no-scroll');
-        }
-    });
+menu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenuOpen(false);
+});
 
-    menu.addEventListener('click', function (event) {
-        const targetLi = event.target.closest('li'); // Находим ближайший элемент <li>
-        if (targetLi) {
-            const link = targetLi.querySelector('a'); // Находим ссылку внутри <li>
-            if (link) {
-                // Закрываем меню
-                burgerButton.classList.remove('active');
-                menu.classList.remove('active');
-                burgerButton.classList.remove('hidden');
-                body.classList.remove('no-scroll');
-                // Переход по ссылке
-                window.location.href = link.href; // Переход по ссылке
-            }
-        }
-    });
+document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target) && !burgerButton.contains(event.target)) {
+        setMenuOpen(false);
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('active')) {
+        setMenuOpen(false);
+        burgerButton.focus();
+    }
 });

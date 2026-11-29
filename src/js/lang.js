@@ -22,6 +22,15 @@ export function switchLanguage(language) {
 
     const languageButton = document.getElementById("language-button");
     languageButton.textContent = language.toUpperCase();
+    document.documentElement.lang = language === 'cn' ? 'zh' : language;
+}
+
+const dropdownContent = document.getElementById("language-dropdown");
+const languageButton = document.getElementById("language-button");
+
+function setDropdownOpen(isOpen) {
+    dropdownContent.classList.toggle("show", isOpen);
+    languageButton.setAttribute('aria-expanded', String(isOpen));
 }
 
 document.querySelectorAll("#language-dropdown a").forEach(item => {
@@ -30,22 +39,24 @@ document.querySelectorAll("#language-dropdown a").forEach(item => {
         const language = event.target.getAttribute("data-value");
         switchLanguage(language);
 
-        const dropdownContent = document.getElementById("language-dropdown");
-        dropdownContent.classList.remove("show");
+        setDropdownOpen(false);
     });
 });
 
-document.getElementById("language-button").addEventListener("click", () => {
-    const dropdownContent = document.getElementById("language-dropdown");
-    dropdownContent.classList.toggle("show");
+languageButton.addEventListener("click", () => {
+    setDropdownOpen(!dropdownContent.classList.contains('show'));
 });
 
 document.addEventListener("click", (event) => {
-    const dropdownContent = document.getElementById("language-dropdown");
-    const languageButton = document.getElementById("language-button");
-
     if (!languageButton.contains(event.target) && !dropdownContent.contains(event.target)) {
-        dropdownContent.classList.remove("show");
+        setDropdownOpen(false);
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && dropdownContent.classList.contains('show')) {
+        setDropdownOpen(false);
+        languageButton.focus();
     }
 });
 
