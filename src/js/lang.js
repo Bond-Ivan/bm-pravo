@@ -2,22 +2,25 @@ import { ru } from '../../translations/ru.js';
 import { en } from '../../translations/en.js';
 import { cn } from '../../translations/cn.js';
 
+const translations = { ru, en, cn };
+let activeLanguage = 'ru';
+
+function updateFooterYear() {
+    const footer = document.getElementById('footerTitle');
+    if (footer) footer.textContent = translations[activeLanguage].footerTitle.replace('{year}', String(new Date().getFullYear()));
+}
+
 export function switchLanguage(language) {
+    activeLanguage = language;
     const elements = document.querySelectorAll("[id]");
     elements.forEach((el) => {
         const key = el.id;
-        if ({
-            ru,
-            en,
-            cn,
-        }[language][key]) {
-            el.textContent = {
-                ru,
-                en,
-                cn,
-            }[language][key];
+        if (key !== 'footerTitle' && translations[language][key]) {
+            el.textContent = translations[language][key];
         }
     });
+
+    updateFooterYear();
 
 
     const languageButton = document.getElementById("language-button");
@@ -63,4 +66,6 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener("DOMContentLoaded", () => {
     const defaultLanguage = 'ru';
     switchLanguage(defaultLanguage);
+    // Keep an open page current when the year changes at midnight.
+    setInterval(updateFooterYear, 60_000);
 });

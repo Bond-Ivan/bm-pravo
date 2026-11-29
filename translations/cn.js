@@ -5,6 +5,8 @@ export const cn = {
     menuTeam: "我们的团队",
     menuTrust: "他们信任我们",
     menuContacts: "联络人",
+    teamPrev: "上一个",
+    teamNext: "下一个",
 
     headerTitle: "法律及顾问服务",
     headerYears: "15年的经验",
@@ -143,5 +145,5 @@ export const cn = {
     contactsTelegramm: "用电报写信给我们",
     contactsWhatsapp: "在WhatsApp上写信给我们",
 
-    footerTitle: "© 2024 BM-Pravo。 版权所有。",
+    footerTitle: "© {year} BM-Pravo。 版权所有。",
 };

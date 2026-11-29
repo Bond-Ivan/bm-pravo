@@ -5,6 +5,8 @@ export const en = {
     menuTeam: "Our team",
     menuTrust: "They trust us",
     menuContacts: "Contacts",
+    teamPrev: "Previous",
+    teamNext: "Next",
 
     headerTitle: "LEGAL AND CONSULTING SERVICES",
     headerYears: "15 YEARS OF EXPERIENCE",
@@ -136,5 +138,5 @@ of any disputes, in particular: corporate, antitrust, administrative,
     contactsTelegramm: "Write to us on Telegram",
     contactsWhatsapp: "Write to us on WhatsApp",
 
-    footerTitle: "© 2024 BM-Pravo. All rights reserved.",
+    footerTitle: "© {year} BM-Pravo. All rights reserved.",
 };

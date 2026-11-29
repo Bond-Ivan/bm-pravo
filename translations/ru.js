@@ -5,6 +5,8 @@ export const ru = {
     menuTeam: "Наша команда",
     menuTrust: "Нам доверяют",
     menuContacts: "Контакты",
+    teamPrev: "Назад",
+    teamNext: "Далее",
 
     headerTitle: "ЮРИДИЧЕСКИЕ И КОНСАЛТИНГОВЫЕ УСЛУГИ",
     headerYears: "15 ЛЕТ ОПЫТА",
@@ -144,5 +146,5 @@ export const ru = {
     contactsTelegramm: "Напишите нам в Telegramm",
     contactsWhatsapp: "Напишите нам в WhatsApp",
 
-    footerTitle: "© 2024 БМ-Право. Все права защищены.",
+    footerTitle: "© {year} БМ-Право. Все права защищены.",
 };
