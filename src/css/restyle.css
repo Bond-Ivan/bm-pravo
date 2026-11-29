@@ -251,14 +251,7 @@ main > section:nth-of-type(3) { background: var(--paper); }
 .team__slide {
     gap: 24px;
     align-items: flex-start;
-    min-height: 270px;
-    padding: 22px;
-    border: 1px solid rgba(255, 255, 255, .12);
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
-    transition: border-color .25s ease, background-color .25s ease;
 }
-.team__slide:hover { border-color: rgba(199, 166, 107, .45); }
 .team__slide > div { min-width: 0; }
 .team__slide-img {
     width: 170px;
@@ -433,7 +426,7 @@ button:focus-visible, a:focus-visible, .ac-trigger:focus-visible {
     .services__item-button::after { right: 16px; }
     .team { padding: 65px 0 56px; }
     .team__wrapper { padding-left: 22px; padding-right: 22px; }
-    .team__slide { flex-direction: column; align-items: center; padding: 22px 20px; }
+    .team__slide { flex-direction: column; align-items: center; }
     .team__slide-img { width: 170px; height: 210px; margin-bottom: 14px; }
     .team__slide-title { text-align: center; }
     .team__slide-text { font-size: 14px; }
